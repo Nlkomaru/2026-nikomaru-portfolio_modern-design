@@ -1,6 +1,11 @@
 import { Hono } from "hono";
-import { buildR2AuthHeaders, normalizeR2PublicUrl, type R2Env } from "../talks/r2-env";
-import { isSlideTopHtmlResponse, isStaticAsset, resolveSlideR2Url } from "./slide-route-helper";
+import type { R2BucketLike, R2Env } from "../talks/r2-env";
+import {
+  inferContentTypeFromKey,
+  isSlideTopHtmlResponse,
+  isStaticAsset,
+  resolveSlideR2Key,
+} from "./slide-route-helper";
 
 const STATIC_CACHE_CONTROL = "public, max-age=86400, s-maxage=604800";
 
@@ -13,20 +18,13 @@ function escapeHtmlAttribute(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-async function fetchSlideTitle(
-  r2BaseUrl: string,
-  slideId: string,
-  authHeaders: Headers,
-): Promise<string | undefined> {
+async function fetchSlideTitle(bucket: R2BucketLike, slideId: string): Promise<string | undefined> {
   try {
-    const res = await fetch(`${r2BaseUrl}slide-info-list.json`, {
-      headers: authHeaders,
-      cf: { cacheTtl: 300, cacheEverything: true },
-    } as RequestInit);
-    if (!res.ok) {
+    const object = await bucket.get("slide-info-list.json");
+    if (!object) {
       return undefined;
     }
-    const list = (await res.json()) as Array<{ id: string; title: string }>;
+    const list = await object.json<Array<{ id: string; title: string }>>();
     return list.find((item) => item.id === slideId)?.title;
   } catch {
     return undefined;
@@ -91,30 +89,44 @@ slideRoutes.get("/:splat{.*}", async (c) => {
     return c.text("Not found", 404);
   }
 
-  if (!c.env?.R2_PUBLIC_URL) {
-    return c.json({ error: "R2_PUBLIC_URL is not configured" }, 500);
+  const bucket = c.env?.SLIDE_BUCKET;
+  if (!bucket) {
+    return c.json({ error: "SLIDE_BUCKET binding is not configured" }, 500);
   }
 
-  const headers = await buildR2AuthHeaders(c.env);
-  const r2BaseUrl = normalizeR2PublicUrl(c.env.R2_PUBLIC_URL);
-  const slideUrl = resolveSlideR2Url(r2BaseUrl, splat, segments);
-  const res = await fetch(slideUrl, { headers });
-
-  const contentType = res.headers.get("content-type") ?? "";
-
-  if (isSlideTopHtmlResponse(contentType, res.ok, segments)) {
-    const slideTitle = await fetchSlideTitle(r2BaseUrl, segments[0], headers);
-    return injectSlideOgpMeta(res, c.req.url, segments[0], slideTitle);
+  const key = resolveSlideR2Key(splat, segments);
+  const object = await bucket.get(key);
+  if (!object) {
+    return c.text("Not found", 404);
   }
 
-  if (!isStaticAsset(contentType)) {
-    return res;
+  const headers = new Headers();
+  object.writeHttpMetadata?.(headers);
+  if (!headers.has("content-type")) {
+    headers.set("content-type", object.httpMetadata?.contentType ?? inferContentTypeFromKey(key));
+  }
+  if (object.httpEtag) {
+    headers.set("etag", object.httpEtag);
   }
 
-  const responseHeaders = new Headers(res.headers);
-  responseHeaders.set("Cache-Control", STATIC_CACHE_CONTROL);
-  return new Response(res.body, {
-    status: res.status,
-    headers: responseHeaders,
+  const contentType = headers.get("content-type") ?? "";
+  const response = new Response(object.body, {
+    status: 200,
+    headers,
   });
+
+  if (isSlideTopHtmlResponse(contentType, true, segments)) {
+    const slideTitle = await fetchSlideTitle(bucket, segments[0]);
+    return injectSlideOgpMeta(response, c.req.url, segments[0], slideTitle);
+  }
+
+  if (isStaticAsset(contentType)) {
+    headers.set("Cache-Control", STATIC_CACHE_CONTROL);
+    return new Response(response.body, {
+      status: 200,
+      headers,
+    });
+  }
+
+  return response;
 });

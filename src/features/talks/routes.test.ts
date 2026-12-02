@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import type { R2Env } from "./r2-env";
+import { describe, expect, it } from "vite-plus/test";
+import type { R2BucketLike, R2Env, R2ObjectBodyLike } from "./r2-env";
 import { talksRoutes } from "./routes";
 import type { SlideInfoV2 } from "./types";
 
@@ -33,25 +33,28 @@ const sampleSlideInfoList: SlideInfoV2[] = [
   },
 ];
 
+function createJsonR2Object(data: unknown): R2ObjectBodyLike {
+  const text = JSON.stringify(data);
+  return {
+    body: new Response(text).body,
+    httpMetadata: { contentType: "application/json" },
+    json: async <T>() => JSON.parse(text) as T,
+    text: async () => text,
+  };
+}
+
+function createMockBucket(objects: Record<string, R2ObjectBodyLike>): R2BucketLike {
+  return {
+    get: async (key: string) => objects[key] ?? null,
+  };
+}
+
 describe("talksRoutes", () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.restoreAllMocks();
-  });
-
-  it("fetches slide-info-list.json with Secrets Store bindings and returns transformed slides", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify(sampleSlideInfoList), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      }),
-    );
-    vi.stubGlobal("fetch", fetchMock);
-
+  it("reads slide-info-list.json directly from SLIDE_BUCKET and returns transformed slides", async () => {
     const env: R2Env = {
-      R2_PUBLIC_URL: "https://r2.example.com/",
-      CF_ACCESS_CLIENT_ID: { get: async () => "secret-id" },
-      CF_ACCESS_CLIENT_SECRET: { get: async () => "secret-token" },
+      SLIDE_BUCKET: createMockBucket({
+        "slide-info-list.json": createJsonR2Object(sampleSlideInfoList),
+      }),
     };
 
     const res = await talksRoutes.request("/", {}, env);
@@ -74,57 +77,21 @@ describe("talksRoutes", () => {
         type: "public",
       },
     ]);
-
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://r2.example.com/slide-info-list.json");
-    const headers = new Headers(init.headers);
-    expect(headers.get("CF-Access-Client-Id")).toBe("secret-id");
-    expect(headers.get("CF-Access-Client-Secret")).toBe("secret-token");
   });
 
-  it("supports plain string CF Access env values", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response(JSON.stringify([]), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      }),
-    );
-    vi.stubGlobal("fetch", fetchMock);
+  it("returns 500 when SLIDE_BUCKET binding is missing", async () => {
+    const res = await talksRoutes.request("/", {}, {});
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: "SLIDE_BUCKET binding is not configured" });
+  });
 
+  it("returns 404 when slide-info-list.json is missing from R2", async () => {
     const env: R2Env = {
-      R2_PUBLIC_URL: "https://r2.example.com",
-      CF_ACCESS_CLIENT_ID: "plain-id",
-      CF_ACCESS_CLIENT_SECRET: "plain-secret",
+      SLIDE_BUCKET: createMockBucket({}),
     };
 
     const res = await talksRoutes.request("/", {}, env);
-    expect(res.status).toBe(200);
-
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://r2.example.com/slide-info-list.json");
-    const headers = new Headers(init.headers);
-    expect(headers.get("CF-Access-Client-Id")).toBe("plain-id");
-    expect(headers.get("CF-Access-Client-Secret")).toBe("plain-secret");
-  });
-
-  it("returns 500 when R2_PUBLIC_URL is not configured", async () => {
-    const res = await talksRoutes.request("/", {}, {} as R2Env);
-    expect(res.status).toBe(500);
-  });
-
-  it("returns 502 when R2 fetch fails", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("Forbidden", { status: 403 })));
-
-    const res = await talksRoutes.request(
-      "/",
-      {},
-      {
-        R2_PUBLIC_URL: "https://r2.example.com/",
-        CF_ACCESS_CLIENT_ID: "id",
-        CF_ACCESS_CLIENT_SECRET: "secret",
-      },
-    );
-    expect(res.status).toBe(502);
+    expect(res.status).toBe(404);
+    expect(await res.json()).toEqual({ error: "slide-info-list.json not found in R2" });
   });
 });

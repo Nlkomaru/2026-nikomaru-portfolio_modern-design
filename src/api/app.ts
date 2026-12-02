@@ -4,16 +4,11 @@ import { photosRoutes } from "../features/photos/routes";
 import { projectsRoutes } from "../features/projects/routes";
 import { slideRoutes } from "../features/slide/routes";
 import { sweetsRoutes } from "../features/sweets/routes";
+import { type R2BucketLike } from "../features/talks/r2-env";
 import { talksRoutes } from "../features/talks/routes";
 
-export interface SecretsStoreBinding {
-  get(): Promise<string>;
-}
-
 export interface AppBindings {
-  R2_PUBLIC_URL: string;
-  CF_ACCESS_CLIENT_ID?: SecretsStoreBinding | string;
-  CF_ACCESS_CLIENT_SECRET?: SecretsStoreBinding | string;
+  SLIDE_BUCKET?: R2BucketLike;
 }
 
 export type AppEnv = {

@@ -1,37 +1,51 @@
 import { describe, expect, it } from "vite-plus/test";
-import { isSlideTopHtmlResponse, isStaticAsset, resolveSlideR2Url } from "./slide-route-helper";
+import {
+  inferContentTypeFromKey,
+  isSlideTopHtmlResponse,
+  isStaticAsset,
+  resolveSlideR2Key,
+} from "./slide-route-helper";
 
-const r2PublicUrl = "https://r2.example.com/";
-
-describe("resolveSlideR2Url", () => {
+describe("resolveSlideR2Key", () => {
   it("resolves a slide top path to its index html", () => {
-    expect(resolveSlideR2Url(r2PublicUrl, "introducing-react", ["introducing-react"])).toBe(
-      "https://r2.example.com/introducing-react/index.html",
+    expect(resolveSlideR2Key("introducing-react", ["introducing-react"])).toBe(
+      "introducing-react/index.html",
     );
   });
 
   it("resolves numeric slide page paths to the slide index html", () => {
-    expect(
-      resolveSlideR2Url(r2PublicUrl, "introducing-react/12", ["introducing-react", "12"]),
-    ).toBe("https://r2.example.com/introducing-react/index.html");
+    expect(resolveSlideR2Key("introducing-react/12", ["introducing-react", "12"])).toBe(
+      "introducing-react/index.html",
+    );
   });
 
   it("passes static asset paths through to R2", () => {
     expect(
-      resolveSlideR2Url(r2PublicUrl, "introducing-react/assets/style.css", [
+      resolveSlideR2Key("introducing-react/assets/style.css", [
         "introducing-react",
         "assets",
         "style.css",
       ]),
-    ).toBe("https://r2.example.com/introducing-react/assets/style.css");
+    ).toBe("introducing-react/assets/style.css");
   });
 
   it("resolves exported pdf paths to the pdf inside the slide directory", () => {
     expect(
-      resolveSlideR2Url(r2PublicUrl, "introducing-react-slidev-exported.pdf", [
+      resolveSlideR2Key("introducing-react-slidev-exported.pdf", [
         "introducing-react-slidev-exported.pdf",
       ]),
-    ).toBe("https://r2.example.com/introducing-react-/slidev-exported.pdf");
+    ).toBe("introducing-react-/slidev-exported.pdf");
+  });
+});
+
+describe("inferContentTypeFromKey", () => {
+  it("infers common slide asset content types", () => {
+    expect(inferContentTypeFromKey("talk/index.html")).toBe("text/html; charset=utf-8");
+    expect(inferContentTypeFromKey("talk/picture/1.png")).toBe("image/png");
+    expect(inferContentTypeFromKey("talk/assets/app.js")).toBe(
+      "application/javascript; charset=utf-8",
+    );
+    expect(inferContentTypeFromKey("talk/unknown.bin")).toBe("application/octet-stream");
   });
 });
 

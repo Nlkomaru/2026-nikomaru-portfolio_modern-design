@@ -13,14 +13,8 @@ export default defineConfig({
       enabled: true,
     },
     env: {
-      R2_PUBLIC_URL: bindings.text(process.env.R2_PUBLIC_URL ?? "https://s3-slide.nikomaru.dev/"),
-      CF_ACCESS_CLIENT_ID: bindings.secretsStoreSecret({
-        storeId: "d36d5a11ea07462c83bb21a0e9ccb811",
-        secretName: "shared_CLOUDFLARE_ACCESS_CLIENT_ID",
-      }),
-      CF_ACCESS_CLIENT_SECRET: bindings.secretsStoreSecret({
-        storeId: "d36d5a11ea07462c83bb21a0e9ccb811",
-        secretName: "shared_CLOUDFLARE_ACCESS_CLIENT_SECRET",
+      SLIDE_BUCKET: bindings.r2({
+        name: "slide-nikomaru",
       }),
     },
   },
