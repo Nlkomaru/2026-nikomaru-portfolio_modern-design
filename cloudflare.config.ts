@@ -1,5 +1,11 @@
 import { bindings, defineConfig } from "cf/config";
 
+try {
+  process.loadEnvFile();
+} catch {
+  // .env is optional (e.g. in CI where env vars are injected by secret-manager)
+}
+
 export default defineConfig({
   accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
   worker: {
