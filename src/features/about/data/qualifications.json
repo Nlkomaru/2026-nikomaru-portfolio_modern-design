@@ -1,0 +1,98 @@
+[
+  {
+    "id": "junior-high-school-teacher-license-mathematics-first-class",
+    "expectedAt": "2027-03",
+    "name": {
+      "en": "First-class Junior High School Teacher License (Mathematics)",
+      "ja": "中学校教諭一種免許状（数学）"
+    },
+    "issuer": {
+      "en": "Teacher-training course",
+      "ja": "教職課程"
+    }
+  },
+  {
+    "id": "high-school-teacher-license-mathematics-information-industry-first-class",
+    "expectedAt": "2027-03",
+    "name": {
+      "en": "First-class High School Teacher License (Mathematics, Information, Industrial Technology)",
+      "ja": "高等学校教諭一種免許状（数学・情報・工業）"
+    },
+    "issuer": {
+      "en": "Teacher-training course",
+      "ja": "教職課程"
+    }
+  },
+  {
+    "id": "test-in-color-coordination",
+    "acquiredAt": "2026-07-17",
+    "name": {
+      "en": "A.F.T. Color Certification Level 2",
+      "ja": "色彩検定 2級"
+    },
+    "issuer": {
+      "en": "The Color Certification Association",
+      "ja": "公益社団法人 色彩検定協会"
+    }
+  },
+  {
+    "id": "toeic-listening-and-reading-715",
+    "acquiredAt": "2026-06-02",
+    "name": {
+      "en": "TOEIC Listening & Reading 715",
+      "ja": "TOEIC L&R 715"
+    },
+    "issuer": {
+      "en": "The Institute for International Business Communication (IIBC)",
+      "ja": "国際ビジネスコミュニケーション協会（IIBC）"
+    }
+  },
+  {
+    "id": "test-of-world-heritage-study-2nd-grade",
+    "acquiredAt": "2026-03-13",
+    "name": {
+      "en": "World Heritage Test, Level 2",
+      "ja": "世界遺産検定 2級"
+    },
+    "issuer": {
+      "en": "The World Heritage Academy",
+      "ja": "世界遺産アカデミー"
+    }
+  },
+  {
+    "id": "applied-information-technology-engineer-examination",
+    "acquiredAt": "2023-06-29",
+    "name": {
+      "en": "Applied Information Technology Engineer Examination",
+      "ja": "応用情報技術者試験"
+    },
+    "issuer": {
+      "en": "Innovation Platform Agency, Japan (IPA)",
+      "ja": "情報処理推進機構（IPA）"
+    }
+  },
+  {
+    "id": "fundamental-information-technology-engineer-examination",
+    "acquiredAt": "2022-06-27",
+    "name": {
+      "en": "Fundamental Information Technology Engineer Examination",
+      "ja": "基本情報技術者試験"
+    },
+    "issuer": {
+      "en": "Innovation Platform Agency, Japan (IPA)",
+      "ja": "情報処理推進機構（IPA）"
+    }
+  },
+  {
+    "id": "test-of-world-heritage-study-3rd-grade",
+    "acquiredAt": "2019-07-01",
+    "name": {
+      "en": "World Heritage Test, Level 3",
+      "ja": "世界遺産検定 3級"
+    },
+    "issuer": {
+      "en": "The World Heritage Academy",
+      "ja": "世界遺産アカデミー"
+    }
+  }
+]

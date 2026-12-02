@@ -3,6 +3,7 @@ dist/
 .tanstack/
 .cloudflare/
 .wrangler/
+src/routeTree.gen.ts
 .dev.vars
 .env
 *.local
