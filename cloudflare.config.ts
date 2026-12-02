@@ -13,6 +13,7 @@ export default defineConfig({
     compatibilityDate: "2025-09-02",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./src/worker.ts",
+    domains: ["modern.nikomaru.dev"],
     workersDev: true,
     previewUrls: true,
     observability: {
