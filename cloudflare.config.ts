@@ -22,6 +22,7 @@ export default defineConfig({
       SLIDE_BUCKET: bindings.r2({
         name: "slide-nikomaru",
       }),
+      OMOIDE_API_KEY: bindings.secret(),
     },
   },
 });

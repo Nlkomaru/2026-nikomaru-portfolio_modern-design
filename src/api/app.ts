@@ -9,6 +9,7 @@ import { talksRoutes } from "../features/talks/routes";
 
 export interface AppBindings {
   SLIDE_BUCKET?: R2BucketLike;
+  OMOIDE_API_KEY?: string;
 }
 
 export type AppEnv = {
