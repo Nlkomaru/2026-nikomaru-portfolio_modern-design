@@ -24,25 +24,27 @@ function AboutPage() {
   return (
     <div className="site-width pb-12 sm:pb-20">
       <PageHeading title={profile.pageTitle} />
-      <section className="grid items-start gap-7 border-b border-rule py-8 sm:grid-cols-[12rem_1fr] sm:gap-12 sm:py-12 lg:grid-cols-[15rem_1fr]">
+      <section className="grid items-start gap-7 border-b border-rule py-9 sm:grid-cols-[12rem_1fr] sm:gap-14 sm:py-13 lg:grid-cols-[17rem_1fr] lg:py-16">
         <div className="flex items-center gap-4 sm:flex-col sm:items-start">
           <img
             src="/profile.avif"
             alt={profile.avatarAlt}
             width="128"
             height="128"
-            className="size-20 rounded-full bg-mist object-cover sm:size-32"
+            className="size-22 bg-linen object-cover sm:size-36 lg:size-40"
           />
-          <h2 className="font-display text-3xl font-semibold tracking-[-0.05em]">Nikomaru</h2>
+          <h2 className="font-display text-5xl leading-none tracking-[-0.045em]">Nikomaru</h2>
         </div>
         <div className="max-w-3xl">
           <PortfolioMarkdown>{profile.intro}</PortfolioMarkdown>
         </div>
       </section>
 
-      <div className="grid gap-x-12 gap-y-9 border-b border-rule py-9 sm:py-13 lg:grid-cols-[1.45fr_1fr]">
+      <div className="grid gap-x-14 gap-y-10 border-b border-rule py-9 sm:py-13 lg:grid-cols-[1.4fr_1fr]">
         <section>
-          <h2 className="mb-3 text-2xl font-semibold">{profile.careerTitle}</h2>
+          <h2 className="mb-3 font-display text-3xl tracking-tight sm:text-4xl">
+            {profile.careerTitle}
+          </h2>
           <p className="mb-6 text-sm text-muted">{profile.careerDescription}</p>
           <ul className="divide-y divide-rule border-y border-rule">
             {careers.map(({ id, startDate, endDate, title, description }) => (
@@ -62,7 +64,9 @@ function AboutPage() {
           </ul>
         </section>
         <section>
-          <h2 className="mb-3 text-2xl font-semibold">{profile.qualificationTitle}</h2>
+          <h2 className="mb-3 font-display text-3xl tracking-tight sm:text-4xl">
+            {profile.qualificationTitle}
+          </h2>
           <p className="mb-6 text-sm text-muted">{profile.qualificationDescription}</p>
           {qualifications.length === 0 ? (
             <p>{profile.qualificationEmptyLabel}</p>
@@ -89,8 +93,8 @@ function AboutPage() {
       </div>
 
       <section className="border-b border-rule py-9 sm:py-13">
-        <h2 className="mb-7 text-2xl font-semibold">{profile.sectionTitles.hobby}</h2>
-        <div className="grid gap-9 sm:grid-cols-2 sm:gap-8">
+        <h2 className="editorial-title mb-7">{profile.sectionTitles.hobby}</h2>
+        <div className="grid gap-9 sm:grid-cols-2 sm:gap-10">
           {profile.stories.map(({ id, title, image, body }) => (
             <article key={id}>
               <figure>
@@ -98,11 +102,11 @@ function AboutPage() {
                   src={image.src}
                   alt={image.alt}
                   loading="lazy"
-                  className="aspect-[16/10] w-full rounded-xl bg-mist object-cover"
+                  className="aspect-[16/10] w-full bg-linen object-cover"
                 />
                 <figcaption className="mt-2 text-sm text-muted">{image.caption}</figcaption>
               </figure>
-              <h3 className="my-4 text-xl font-semibold">{title}</h3>
+              <h3 className="my-4 font-display text-3xl tracking-tight">{title}</h3>
               <PortfolioMarkdown>{body}</PortfolioMarkdown>
             </article>
           ))}
@@ -110,7 +114,7 @@ function AboutPage() {
       </section>
 
       <section className="max-w-3xl pt-9 sm:pt-13">
-        <h2 className="mb-5 text-2xl font-semibold">{profile.sectionTitles.future}</h2>
+        <h2 className="editorial-title mb-5">{profile.sectionTitles.future}</h2>
         <PortfolioMarkdown>{profile.future}</PortfolioMarkdown>
       </section>
     </div>

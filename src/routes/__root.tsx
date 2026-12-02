@@ -9,7 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { copy } from "@/features/portfolio/copy";
 import { useLocale, validateLocaleSearch } from "@/features/portfolio/locale";
-import { PageHeading, roundLinkClass } from "@/features/portfolio/page-elements";
+import { PageHeading, buttonLinkClass } from "@/features/portfolio/page-elements";
 import { SiteFooter, SiteHeader } from "@/features/portfolio/site-layout";
 import stylesheet from "@/styles.css?url";
 
@@ -36,7 +36,7 @@ function RootComponent() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} className="grow">
         <Outlet />
       </main>
       <SiteFooter />
@@ -49,7 +49,7 @@ function SiteNotFound() {
   return (
     <div className="site-width pb-14">
       <PageHeading title={strings.notFound} />
-      <Link to="/" className={`mt-6 ${roundLinkClass}`}>
+      <Link to="/" className={`mt-6 ${buttonLinkClass}`}>
         {strings.home}
       </Link>
     </div>
@@ -63,7 +63,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body>
+      <body className="flex min-h-dvh flex-col">
         {children}
         <Scripts />
       </body>

@@ -4,7 +4,7 @@ import { getPhotos } from "@/features/photos/server-fns";
 import { copy } from "@/features/portfolio/copy";
 import { ImageGallery } from "@/features/portfolio/image-gallery";
 import { useLocale } from "@/features/portfolio/locale";
-import { PageHeading, roundLinkClass } from "@/features/portfolio/page-elements";
+import { PageHeading, textLinkClass } from "@/features/portfolio/page-elements";
 import { getSweets } from "@/features/sweets/server-fns";
 
 export const Route = createFileRoute("/photos")({
@@ -33,7 +33,7 @@ function PhotosPage() {
     <div className="site-width pb-12 sm:pb-20">
       <PageHeading title={strings.photos}>
         <p>{strings.photosIntro}</p>
-        <a href="#baking" className={`mt-5 ${roundLinkClass}`}>
+        <a href="#baking" className={`mt-1 ${textLinkClass}`}>
           {strings.sweets}
         </a>
       </PageHeading>
@@ -50,6 +50,7 @@ function PhotosPage() {
             caption: formatAboutDate(album, locale),
           }))}
           label={strings.photoArchive}
+          featureFirst
         />
       </section>
 

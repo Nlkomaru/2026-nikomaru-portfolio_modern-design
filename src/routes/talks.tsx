@@ -4,8 +4,9 @@ import { ArrowUpRight, Search } from "lucide-react";
 import { formatAboutDate } from "@/features/about/functions/format-about-date";
 import { copy } from "@/features/portfolio/copy";
 import { useLocale } from "@/features/portfolio/locale";
-import { circleArrow, PageHeading, roundLinkClass } from "@/features/portfolio/page-elements";
+import { upRightArrow, PageHeading, buttonLinkClass } from "@/features/portfolio/page-elements";
 import { getTalks } from "@/features/talks/server-fns";
+import { getTalkDate } from "@/features/talks/slide-info";
 import type { Slide } from "@/features/talks/types";
 
 export const Route = createFileRoute("/talks")({
@@ -36,7 +37,7 @@ function TalksPage() {
   );
   const groups = new Map<string, Slide[]>();
   for (const talk of filtered) {
-    const year = (talkDate(talk) ?? "").slice(0, 4);
+    const year = (getTalkDate(talk) ?? "").slice(0, 4);
     const group = groups.get(year);
     if (group) group.push(talk);
     else groups.set(year, [talk]);
@@ -49,7 +50,7 @@ function TalksPage() {
         <p className="py-7 text-muted">{strings.emptyTalks}</p>
       ) : (
         <>
-          <label className="my-7 flex max-w-sm items-center gap-3 rounded-full border border-rule bg-white/60 px-4 text-muted focus-within:border-pine">
+          <label className="my-7 flex max-w-sm items-center gap-3 border-b border-ink px-2 text-muted focus-within:border-accent focus-within:text-accent sm:my-10">
             <Search size={18} aria-hidden="true" />
             <span className="sr-only">{strings.searchTalks}</span>
             <input
@@ -71,7 +72,7 @@ function TalksPage() {
               className="grid gap-x-10 gap-y-4 border-t border-rule pt-5 pb-8 md:grid-cols-[8rem_1fr] lg:grid-cols-[12rem_1fr]"
             >
               {year && (
-                <h2 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">
+                <h2 className="font-display text-5xl leading-none tracking-tight md:text-6xl">
                   {year}
                 </h2>
               )}
@@ -88,36 +89,32 @@ function TalksPage() {
   );
 }
 
-function talkDate(talk: Slide) {
-  return (talk.presentationDate ?? talk.lastUpdate)?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
-}
-
 function TalkRow({ talk }: { talk: Slide }) {
   const locale = useLocale();
-  const date = talkDate(talk);
+  const date = getTalkDate(talk);
 
   return (
-    <li className="py-4 first:pt-0">
-      <a href={talk.slideUrl} className="group flex items-center gap-3 rounded-lg sm:gap-5">
+    <li className="py-5 first:pt-0 sm:py-6">
+      <a href={talk.slideUrl} className="group flex items-center gap-3 sm:gap-7">
         {talk.thumbnailImage && (
           <img
             src={talk.thumbnailImage}
             alt=""
             loading="lazy"
-            className="aspect-video w-24 shrink-0 rounded-lg bg-mist object-cover sm:w-44"
+            className="aspect-video w-20 shrink-0 bg-linen object-cover sm:w-48"
           />
         )}
-        <div className="grow">
+        <div className="min-w-0 grow">
           {date && (
             <time dateTime={date} className="mb-1 block text-xs text-muted sm:text-sm">
               {formatAboutDate(date, locale)}
             </time>
           )}
-          <h3 className="text-base leading-snug font-semibold group-hover:underline sm:text-xl">
+          <h3 className="font-display text-xl leading-snug font-medium wrap-anywhere tracking-tight group-hover:text-accent sm:text-3xl">
             {talk.title}
           </h3>
         </div>
-        {circleArrow}
+        {upRightArrow}
       </a>
       {talk.presentationName && (
         <p className="mt-2 text-sm text-muted">
@@ -148,7 +145,7 @@ function TalksError({ reset }: ErrorComponentProps) {
       <p className="mt-7 text-muted">{strings.slidesUnavailable}</p>
       <button
         type="button"
-        className={`mt-5 cursor-pointer ${roundLinkClass}`}
+        className={`mt-5 cursor-pointer ${buttonLinkClass}`}
         onClick={async () => {
           await router.invalidate();
           reset();

@@ -9,7 +9,7 @@ const baseSlideInfo = {
 } satisfies Pick<SlideInfoV2, "$schema" | "created" | "sourcePath" | "tags">;
 
 describe("toSlides", () => {
-  it("filters private slides and maps public metadata to slide cards", () => {
+  it("lists only public slides and maps their metadata to slide cards", () => {
     const slides = toSlides([
       createSlideInfo({
         id: "public-slide",
@@ -35,6 +35,11 @@ describe("toSlides", () => {
         id: "private-slide",
         title: "Private Slide",
         type: "private",
+      }),
+      createSlideInfo({
+        id: "draft-slide",
+        title: "Draft Slide",
+        type: "draft",
       }),
     ]);
 
@@ -104,10 +109,9 @@ describe("toSlides", () => {
         },
       }),
       createSlideInfo({
-        id: "newer-draft",
-        title: "Newer Draft",
+        id: "newer-without-event",
+        title: "Newer Slide Without Event",
         lastUpdated: "2026-04-01",
-        type: "draft",
         presentation: null,
       }),
       createSlideInfo({
@@ -121,17 +125,16 @@ describe("toSlides", () => {
         },
       }),
       createSlideInfo({
-        id: "older-draft",
-        title: "Older Draft",
+        id: "older-without-event",
+        title: "Older Slide Without Event",
         lastUpdated: "2026-03-01",
-        type: "draft",
         presentation: null,
       }),
     ]);
 
     expect(slides.map((slide) => slide.id)).toEqual([
-      "newer-draft",
-      "older-draft",
+      "newer-without-event",
+      "older-without-event",
       "newer-presentation",
       "older-presentation",
     ]);

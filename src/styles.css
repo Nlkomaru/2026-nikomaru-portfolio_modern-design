@@ -1,18 +1,19 @@
 @import "tailwindcss";
 @import "@fontsource-variable/bricolage-grotesque/wght.css";
 @import "@fontsource-variable/noto-sans-jp";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource-variable/noto-serif-jp";
 
 @theme {
   --font-sans: "Bricolage Grotesque Variable", "Noto Sans JP Variable", sans-serif;
-  --font-display: "Bricolage Grotesque Variable", "Noto Sans JP Variable", sans-serif;
-  --color-paper: #f8f7f2;
-  --color-ink: #232921;
-  --color-muted: #545b50;
-  --color-rule: #d4d7ca;
-  --color-mist: #e9eddf;
-  --color-pine: #234637;
-  --color-celadon: #d5e3d5;
-  --color-clay: #eee1d6;
+  --font-display: "Instrument Serif", "Noto Serif JP Variable", serif;
+  --color-paper: #f4f1eb;
+  --color-ink: #201d1a;
+  --color-muted: #5c534a;
+  --color-rule: #c8c0b4;
+  --color-linen: #eae3d8;
+  --color-accent: #8d3429;
+  --color-night: #10161d;
 }
 
 @layer base {
@@ -21,7 +22,7 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-pine;
+    @apply outline-2 outline-offset-4 outline-accent;
   }
 
   :target {
@@ -34,24 +35,42 @@
 }
 
 @utility site-width {
-  @apply mx-auto w-full max-w-[90rem] px-5 sm:px-9 lg:px-14;
+  @apply mx-auto w-full max-w-[90rem] px-5.5 sm:px-9 lg:px-16;
 }
 
 @utility editorial-title {
-  @apply font-display text-[clamp(2rem,5.1vw,5rem)] leading-[1.04] font-semibold tracking-[-0.065em];
+  @apply font-display text-[clamp(2.2rem,5.2vw,5.2rem)] leading-[1.08] font-medium tracking-[-0.055em] text-balance;
 }
 
 @layer components {
+  .hero-shade {
+    background: linear-gradient(
+      180deg,
+      rgb(10 15 20 / 85%),
+      rgb(10 15 20 / 72%) 53%,
+      rgb(10 15 20 / 8%)
+    );
+
+    @media (width >= 64rem) {
+      background: linear-gradient(
+        90deg,
+        rgb(10 15 20 / 93%),
+        rgb(10 15 20 / 78%) 37%,
+        rgb(10 15 20 / 7%) 72%
+      );
+    }
+  }
+
   .markdown {
     @apply min-w-0 space-y-5 leading-[1.85] text-muted;
   }
 
   .markdown :where(h2, h3, h4) {
-    @apply mt-8 font-semibold leading-snug text-ink;
+    @apply mt-9 font-display font-medium leading-snug text-ink;
   }
 
   .markdown :where(h2) {
-    @apply text-2xl;
+    @apply text-3xl;
   }
 
   .markdown :where(h3, h4) {
@@ -59,7 +78,7 @@
   }
 
   .markdown :where(a) {
-    @apply font-medium text-pine wrap-anywhere underline underline-offset-4;
+    @apply font-medium text-accent wrap-anywhere underline underline-offset-4;
   }
 
   .markdown :where(ul, ol) {
@@ -75,11 +94,11 @@
   }
 
   .markdown :where(code) {
-    @apply rounded bg-mist px-1.5 py-0.5 font-mono text-sm wrap-anywhere;
+    @apply rounded bg-linen px-1.5 py-0.5 font-mono text-sm wrap-anywhere;
   }
 
   .markdown :where(pre) {
-    @apply overflow-x-auto rounded-lg bg-mist p-4;
+    @apply overflow-x-auto rounded-lg bg-linen p-4;
   }
 
   .markdown :where(pre code) {
@@ -91,6 +110,6 @@
   }
 
   .markdown :where(img) {
-    @apply h-auto max-w-full rounded-lg;
+    @apply h-auto max-w-full;
   }
 }

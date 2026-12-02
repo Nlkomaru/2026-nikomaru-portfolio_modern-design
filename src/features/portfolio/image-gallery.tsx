@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { copy } from "./copy";
 import { useLocale } from "./locale";
-import { roundLinkClass } from "./page-elements";
+import { buttonLinkClass } from "./page-elements";
 
 export type GalleryImage = {
   id: string;
@@ -12,9 +12,17 @@ export type GalleryImage = {
 };
 
 const iconButtonClass =
-  "inline-grid size-11 shrink-0 place-items-center rounded-full border border-rule bg-paper text-ink hover:bg-mist disabled:opacity-35";
+  "inline-grid size-11 shrink-0 place-items-center rounded-full border border-rule bg-paper text-ink hover:bg-linen disabled:opacity-35";
 
-export function ImageGallery({ images, label }: { images: GalleryImage[]; label: string }) {
+export function ImageGallery({
+  images,
+  label,
+  featureFirst = false,
+}: {
+  images: GalleryImage[];
+  label: string;
+  featureFirst?: boolean;
+}) {
   const strings = copy[useLocale()];
   const dialog = useRef<HTMLDialogElement>(null);
   const [limit, setLimit] = useState(18);
@@ -29,38 +37,53 @@ export function ImageGallery({ images, label }: { images: GalleryImage[]; label:
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
-        {images.slice(0, limit).map((image, imageIndex) => (
-          <li key={image.id} className="min-w-0">
-            <button
-              type="button"
-              className="group block w-full cursor-zoom-in rounded-lg text-start"
-              onClick={() => {
-                setIndex(imageIndex);
-                dialog.current?.showModal();
-              }}
-            >
-              <span className="block aspect-[5/4] overflow-hidden rounded-lg bg-mist sm:aspect-[4/3]">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
-                />
-              </span>
-              <span className="mt-2 block text-xs leading-relaxed text-muted sm:text-sm">
-                {image.caption}
-              </span>
-            </button>
-          </li>
-        ))}
+      <ul
+        className={
+          featureFirst
+            ? "grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-x-5 sm:gap-y-8"
+            : "grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8"
+        }
+      >
+        {images.slice(0, limit).map((image, imageIndex) => {
+          const featured = featureFirst && imageIndex === 0;
+          return (
+            <li key={image.id} className={featured ? "col-span-2 min-w-0" : "min-w-0"}>
+              <button
+                type="button"
+                className="group block w-full cursor-zoom-in text-start"
+                onClick={() => {
+                  setIndex(imageIndex);
+                  dialog.current?.showModal();
+                }}
+              >
+                <span
+                  className={
+                    featured
+                      ? "block aspect-[8/5] overflow-hidden bg-linen sm:aspect-[2/1]"
+                      : "block aspect-[5/4] overflow-hidden bg-linen sm:aspect-square"
+                  }
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
+                  />
+                </span>
+                <span className="mt-2 block border-b border-rule pb-2 text-xs leading-relaxed text-muted sm:text-sm">
+                  {image.caption}
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
 
       {limit < images.length && (
         <button
           type="button"
-          className={`mt-7 cursor-pointer ${roundLinkClass}`}
+          className={`mt-7 cursor-pointer ${buttonLinkClass}`}
           onClick={() => setLimit(limit + 18)}
         >
           {strings.showMore}
@@ -70,7 +93,7 @@ export function ImageGallery({ images, label }: { images: GalleryImage[]; label:
       <dialog
         ref={dialog}
         aria-label={label}
-        className="fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[min(68rem,calc(100vw-1.5rem))] max-w-none overflow-auto rounded-2xl bg-paper text-ink backdrop:bg-black/75"
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[min(68rem,calc(100vw-1.5rem))] max-w-none overflow-auto bg-paper text-ink backdrop:bg-black/80"
         onClose={() => setIndex(null)}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {

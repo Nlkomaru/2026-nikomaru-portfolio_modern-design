@@ -28,7 +28,7 @@ function ProjectsPage() {
   return (
     <div className="site-width pb-15 sm:pb-22">
       <PageHeading title={strings.work}>{strings.workIntro}</PageHeading>
-      <div className="mt-8 grid gap-x-7 gap-y-11 sm:grid-cols-2 sm:gap-y-13 lg:grid-cols-3">
+      <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 sm:gap-y-13 lg:mt-10 lg:gap-y-15">
         {projects.map((project) => (
           <ProjectCard project={project} key={project.slug} />
         ))}
