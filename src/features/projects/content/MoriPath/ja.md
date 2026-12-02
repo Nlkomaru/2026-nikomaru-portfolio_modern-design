@@ -18,14 +18,14 @@ metaItems:
     href: https://github.com/morinoparty/MoriPath
     external: true
 coverImage:
-  src: ./assets/app-showcase.avif
-  alt: MoriPath の画面デザイン
-  blurhash: "UIKLpv?v4-00tlNF?IkV00xuiwD%~Xxa00IU"
+  src: ./assets/mobile-screens-cover.webp
+  alt: MoriPathのホーム、プロフィール、どんぐり送金画面を斜めに並べたスマートフォン
+  blurhash: "LINA^%S1?b~qWBt7f6ofWBozM{IU"
 openGraph:
   title: MoriPath
   description: もりのパーティのMinecraftサーバー向けに、MineAuthと連携してプレイヤー情報やサーバー機能を扱うWebアプリケーションです。
-  image: ./assets/app-showcase.png
-  imageAlt: MoriPath の画面デザイン
+  image: ./assets/mobile-screens-cover.webp
+  imageAlt: MoriPathのホーム、プロフィール、どんぐり送金画面を斜めに並べたスマートフォン
 ---
 
 image:

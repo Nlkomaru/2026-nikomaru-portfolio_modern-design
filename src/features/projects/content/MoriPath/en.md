@@ -18,14 +18,14 @@ metaItems:
     href: https://github.com/morinoparty/MoriPath
     external: true
 coverImage:
-  src: ./assets/app-showcase.avif
-  alt: MoriPath screen design
-  blurhash: "UIKLpv?v4-00tlNF?IkV00xuiwD%~Xxa00IU"
+  src: ./assets/mobile-screens-cover.webp
+  alt: Smartphones arranged diagonally showing MoriPath’s home, profile, and acorn transfer screens
+  blurhash: "LINA^%S1?b~qWBt7f6ofWBozM{IU"
 openGraph:
   title: MoriPath
   description: A web application for the Morino Party Minecraft server that integrates with MineAuth to work with player information and server features.
-  image: ./assets/app-showcase.png
-  imageAlt: MoriPath screen design
+  image: ./assets/mobile-screens-cover.webp
+  imageAlt: Smartphones arranged diagonally showing MoriPath’s home, profile, and acorn transfer screens
 ---
 
 image:
