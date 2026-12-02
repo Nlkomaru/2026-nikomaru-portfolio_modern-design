@@ -73,19 +73,14 @@ function HomeHero({ photo, locale }: { photo: PhotoEntry | undefined; locale: ke
             </figcaption>
           </figure>
         )}
-        <div className="pointer-events-none relative flex min-h-[31rem] flex-col items-start justify-center px-6 pt-14 pb-20 sm:min-h-[35rem] sm:px-10 sm:pt-18 sm:pb-24 lg:min-h-[39rem] lg:px-14">
-          <p className="mb-5 inline-flex items-center rounded-full border border-paper/15 bg-paper/10 px-3.5 py-1 text-xs font-medium text-paper/90 backdrop-blur-sm sm:mb-6 sm:text-sm">
-            {strings.role}
-          </p>
-          <h1 className="font-sans text-[clamp(2.25rem,6.5vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.03em] text-balance">
-            <span className="block">{strings.heroFirst}</span>
-            {locale === "en" ? " " : null}
-            <span className="block">{strings.heroSecond}</span>
+        <div className="pointer-events-none relative flex min-h-[26rem] flex-col items-start justify-end px-6 pt-16 pb-16 sm:min-h-[30rem] sm:px-10 sm:pb-20 lg:min-h-[34rem] lg:px-14 lg:pb-22">
+          <h1 className="font-display text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.05] font-normal tracking-[-0.03em]">
+            {strings.heroTitle}
           </h1>
-          <p className="mt-5 max-w-[42ch] text-sm leading-[1.8] text-paper/88 sm:mt-6 sm:text-base">
+          <p className="mt-4 max-w-[44ch] text-sm leading-[1.8] text-paper/90 sm:mt-5 sm:text-lg">
             {strings.intro}
           </p>
-          <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
+          <div className="pointer-events-auto mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
             <Link
               to="/projects"
               className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-paper px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface motion-safe:transition-colors sm:px-6"

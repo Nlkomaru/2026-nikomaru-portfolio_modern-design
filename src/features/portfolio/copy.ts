@@ -2,10 +2,9 @@ import type { Locale } from "@/features/about/types/about";
 
 const ja = {
   role: "ソフトウェア開発",
-  heroFirst: "遊び心から、",
-  heroSecond: "仕組みをつくる。",
+  heroTitle: "Nikomaru",
   intro:
-    "にこまるです。信州大学でコンピュータサイエンスを学びながら、MinecraftプラグインやWebアプリを開発しています。",
+    "信州大学でコンピュータサイエンスを学びながら、MinecraftプラグインやWebアプリを開発しています。",
   work: "制作物",
   selectedWork: "主な制作物",
   workIntro: "MinecraftプラグインやWebアプリなど、これまでに制作した作品です。",
@@ -44,10 +43,9 @@ export const copy = {
   ja,
   en: {
     role: "Software Developer",
-    heroFirst: "From playful ideas",
-    heroSecond: "to working software.",
+    heroTitle: "Nikomaru",
     intro:
-      "I’m Nikomaru, a computer science student at Shinshu University. I build Minecraft plugins and web applications.",
+      "Computer science student at Shinshu University building Minecraft plugins and web applications.",
     work: "Projects",
     selectedWork: "Selected projects",
     workIntro: "Minecraft plugins, web applications, and other projects I’ve built.",
