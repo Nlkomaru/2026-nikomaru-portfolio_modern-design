@@ -1,10 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import {
-  aboutData,
-  getLocalizedCareers,
-  getLocalizedQualifications,
-} from "./functions/get-about-content";
-import { resolveLocaleParam } from "./routes";
+  getAboutPayload,
+  getCareersPayload,
+  getQualificationsPayload,
+  resolveLocaleParam,
+} from "./functions/about-loader";
 import type { Locale } from "./types/about";
 
 export const getAbout = createServerFn({ method: "GET" })
@@ -12,12 +12,7 @@ export const getAbout = createServerFn({ method: "GET" })
     locale: resolveLocaleParam(input?.locale),
   }))
   .handler(async ({ data }) => {
-    return {
-      locale: data.locale,
-      profile: aboutData.profile[data.locale],
-      careers: getLocalizedCareers(data.locale),
-      qualifications: getLocalizedQualifications(data.locale),
-    };
+    return getAboutPayload(data.locale);
   });
 
 export const getCareers = createServerFn({ method: "GET" })
@@ -25,10 +20,7 @@ export const getCareers = createServerFn({ method: "GET" })
     locale: resolveLocaleParam(input?.locale),
   }))
   .handler(async ({ data }) => {
-    return {
-      locale: data.locale,
-      careers: getLocalizedCareers(data.locale),
-    };
+    return getCareersPayload(data.locale);
   });
 
 export const getQualifications = createServerFn({ method: "GET" })
@@ -36,8 +28,5 @@ export const getQualifications = createServerFn({ method: "GET" })
     locale: resolveLocaleParam(input?.locale),
   }))
   .handler(async ({ data }) => {
-    return {
-      locale: data.locale,
-      qualifications: getLocalizedQualifications(data.locale),
-    };
+    return getQualificationsPayload(data.locale);
   });

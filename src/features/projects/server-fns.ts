@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { isProjectSlug } from "./functions/get-project-markdown";
-import { getProjectBySlug, listProjects, resolveLocaleParam } from "./routes";
+import { getProjectBySlug, listProjects, resolveLocaleParam } from "./functions/project-loader";
 import type { Locale } from "./types/project";
 
 export const getProjects = createServerFn({ method: "GET" })
@@ -17,8 +16,5 @@ export const getProject = createServerFn({ method: "GET" })
     locale: resolveLocaleParam(input.locale),
   }))
   .handler(async ({ data }) => {
-    if (!isProjectSlug(data.slug)) {
-      throw new Error(`Project not found: ${data.slug}`);
-    }
     return getProjectBySlug(data.slug, data.locale);
   });

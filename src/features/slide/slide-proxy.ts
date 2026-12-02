@@ -1,5 +1,4 @@
-import { Hono } from "hono";
-import type { R2BucketLike, R2Env } from "../talks/r2-env";
+import type { R2BucketLike } from "../talks/r2-env";
 import {
   inferContentTypeFromKey,
   isSlideTopHtmlResponse,
@@ -79,25 +78,24 @@ async function injectSlideOgpMeta(
   });
 }
 
-export const slideRoutes = new Hono<{ Bindings: R2Env }>();
-
-slideRoutes.get("/:splat{.*}", async (c) => {
-  const splat = c.req.param("splat") ?? "";
+export async function handleSlideRequest(
+  requestUrl: string,
+  splat: string,
+  bucket: R2BucketLike | undefined,
+): Promise<Response> {
   const segments = splat.split("/").filter(Boolean);
-
   if (segments.length === 0) {
-    return c.text("Not found", 404);
+    return new Response("Not found", { status: 404 });
   }
 
-  const bucket = c.env?.SLIDE_BUCKET;
   if (!bucket) {
-    return c.json({ error: "SLIDE_BUCKET binding is not configured" }, 500);
+    return Response.json({ error: "SLIDE_BUCKET binding is not configured" }, { status: 500 });
   }
 
   const key = resolveSlideR2Key(splat, segments);
   const object = await bucket.get(key);
   if (!object) {
-    return c.text("Not found", 404);
+    return new Response("Not found", { status: 404 });
   }
 
   const headers = new Headers();
@@ -117,7 +115,7 @@ slideRoutes.get("/:splat{.*}", async (c) => {
 
   if (isSlideTopHtmlResponse(contentType, true, segments)) {
     const slideTitle = await fetchSlideTitle(bucket, segments[0]);
-    return injectSlideOgpMeta(response, c.req.url, segments[0], slideTitle);
+    return injectSlideOgpMeta(response, requestUrl, segments[0], slideTitle);
   }
 
   if (isStaticAsset(contentType)) {
@@ -129,4 +127,4 @@ slideRoutes.get("/:splat{.*}", async (c) => {
   }
 
   return response;
-});
+}

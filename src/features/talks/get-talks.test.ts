@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vite-plus/test";
-import type { R2BucketLike, R2Env, R2ObjectBodyLike } from "./r2-env";
-import { talksRoutes } from "./routes";
+import { fetchTalksFromBucket } from "./get-talks";
+import type { R2BucketLike, R2ObjectBodyLike } from "./r2-env";
 import type { SlideInfoV2 } from "./types";
 
 const sampleSlideInfoList: SlideInfoV2[] = [
@@ -49,19 +49,14 @@ function createMockBucket(objects: Record<string, R2ObjectBodyLike>): R2BucketLi
   };
 }
 
-describe("talksRoutes", () => {
+describe("fetchTalksFromBucket", () => {
   it("reads slide-info-list.json directly from SLIDE_BUCKET and returns transformed slides", async () => {
-    const env: R2Env = {
-      SLIDE_BUCKET: createMockBucket({
-        "slide-info-list.json": createJsonR2Object(sampleSlideInfoList),
-      }),
-    };
+    const bucket = createMockBucket({
+      "slide-info-list.json": createJsonR2Object(sampleSlideInfoList),
+    });
 
-    const res = await talksRoutes.request("/", {}, env);
-    expect(res.status).toBe(200);
-
-    const body = await res.json();
-    expect(body).toEqual([
+    const slides = await fetchTalksFromBucket(bucket);
+    expect(slides).toEqual([
       {
         id: "public-slide",
         title: "Public Slide",
@@ -79,19 +74,15 @@ describe("talksRoutes", () => {
     ]);
   });
 
-  it("returns 500 when SLIDE_BUCKET binding is missing", async () => {
-    const res = await talksRoutes.request("/", {}, {});
-    expect(res.status).toBe(500);
-    expect(await res.json()).toEqual({ error: "SLIDE_BUCKET binding is not configured" });
+  it("throws when SLIDE_BUCKET binding is missing", async () => {
+    await expect(fetchTalksFromBucket(undefined)).rejects.toThrow(
+      "SLIDE_BUCKET binding is not configured",
+    );
   });
 
-  it("returns 404 when slide-info-list.json is missing from R2", async () => {
-    const env: R2Env = {
-      SLIDE_BUCKET: createMockBucket({}),
-    };
-
-    const res = await talksRoutes.request("/", {}, env);
-    expect(res.status).toBe(404);
-    expect(await res.json()).toEqual({ error: "slide-info-list.json not found in R2" });
+  it("throws when slide-info-list.json is missing from R2", async () => {
+    await expect(fetchTalksFromBucket(createMockBucket({}))).rejects.toThrow(
+      "slide-info-list.json not found in R2",
+    );
   });
 });

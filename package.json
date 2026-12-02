@@ -18,7 +18,6 @@
   "dependencies": {
     "@tanstack/react-router": "^1.168.10",
     "@tanstack/react-start": "^1.167.16",
-    "hono": "^4.12.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "vite-tsconfig-paths": "^5.1.4",

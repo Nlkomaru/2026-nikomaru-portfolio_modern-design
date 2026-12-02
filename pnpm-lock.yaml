@@ -14,9 +14,6 @@ importers:
       '@tanstack/react-start':
         specifier: ^1.167.16
         version: 1.170.0(@types/react@19.3.3)(@voidzero-dev/vite-plus-core@1.5.1(@types/node@22.20.7)(jiti@2.7.0)(typescript@5.9.3)(yaml@2.9.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      hono:
-        specifier: ^4.12.0
-        version: 4.13.23
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -1450,10 +1447,6 @@ packages:
 
   globrex@0.1.2:
     resolution: {integrity: sha512-uHJgbwAMwNFf5mLst7IWLNg14x1CkeqglJb/K3doi4dw6q2IvAAmM/Y81kevy83wP+Sst+nutFTYOGg3d1lsxg==}
-
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
-    engines: {node: '>=16.9.0'}
 
   isbot@5.2.5:
     resolution: {integrity: sha512-gspMa/NLiRYqjwiqbvtnUdqNTkeERrELY3L8ZmVmpqiX0k28zyu9mrMYNNQACbhUhIVaD4kVlTmoCIb0/9FUFA==}
@@ -3129,8 +3122,6 @@ snapshots:
   gensync@1.0.0-beta.2: {}
 
   globrex@0.1.2: {}
-
-  hono@4.13.23: {}
 
   isbot@5.2.5: {}
 
