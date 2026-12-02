@@ -44,7 +44,7 @@ jobs:
         run: pnpm run build
 
       - name: Load Secrets
-        uses: nlkomaru/secret-manager@2
+        uses: nlkomaru/secret-manager@v2.0.6
         with:
           shared-keys: |
             CLOUDFLARE_ACCOUNT_ID
