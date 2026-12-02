@@ -22,15 +22,15 @@ metaItems:
     href: https://github.com/morinoparty/Chlorophyll
     external: true
 coverImage:
-  src: ./assets/sekaiju.png
-  alt: Key visual evoking the Chlorophyll theme
-  blurhash: "UbFi}t?w.8Mw%%tStRV?IWMwMxt7xwV?n~oz"
+  src: ./assets/components-cover.webp
+  alt: Chlorophyll UI components including forms, menus, and badges
+  blurhash: "L3Qv{~000000?u00HsR5R$D$_2?b"
 openGraph:
   title: Chlorophyll
   description: >-
     A Panda CSS and Ark UI based design system for Morino Party. Semantic tokens and UI components keep product UI consistent.
-  image: ./assets/sekaiju.png
-  imageAlt: Chlorophyll theme-inspired visual (world tree motif)
+  image: ./assets/components-cover.webp
+  imageAlt: Chlorophyll UI components including forms, menus, and badges
 ---
 
 image:

@@ -1,0 +1,96 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/noto-sans-jp";
+
+@theme {
+  --font-sans: "Bricolage Grotesque Variable", "Noto Sans JP Variable", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Noto Sans JP Variable", sans-serif;
+  --color-paper: #f8f7f2;
+  --color-ink: #232921;
+  --color-muted: #545b50;
+  --color-rule: #d4d7ca;
+  --color-mist: #e9eddf;
+  --color-pine: #234637;
+  --color-celadon: #d5e3d5;
+  --color-clay: #eee1d6;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-pine;
+  }
+
+  :target {
+    scroll-margin-top: 1.5rem;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@utility site-width {
+  @apply mx-auto w-full max-w-[90rem] px-5 sm:px-9 lg:px-14;
+}
+
+@utility editorial-title {
+  @apply font-display text-[clamp(2rem,5.1vw,5rem)] leading-[1.04] font-semibold tracking-[-0.065em];
+}
+
+@layer components {
+  .markdown {
+    @apply min-w-0 space-y-5 leading-[1.85] text-muted;
+  }
+
+  .markdown :where(h2, h3, h4) {
+    @apply mt-8 font-semibold leading-snug text-ink;
+  }
+
+  .markdown :where(h2) {
+    @apply text-2xl;
+  }
+
+  .markdown :where(h3, h4) {
+    @apply text-xl;
+  }
+
+  .markdown :where(a) {
+    @apply font-medium text-pine wrap-anywhere underline underline-offset-4;
+  }
+
+  .markdown :where(ul, ol) {
+    @apply space-y-1 ps-6;
+  }
+
+  .markdown :where(ul) {
+    @apply list-disc;
+  }
+
+  .markdown :where(ol) {
+    @apply list-decimal;
+  }
+
+  .markdown :where(code) {
+    @apply rounded bg-mist px-1.5 py-0.5 font-mono text-sm wrap-anywhere;
+  }
+
+  .markdown :where(pre) {
+    @apply overflow-x-auto rounded-lg bg-mist p-4;
+  }
+
+  .markdown :where(pre code) {
+    @apply bg-transparent p-0;
+  }
+
+  .markdown :where(blockquote) {
+    @apply border-s-2 border-rule ps-4;
+  }
+
+  .markdown :where(img) {
+    @apply h-auto max-w-full rounded-lg;
+  }
+}

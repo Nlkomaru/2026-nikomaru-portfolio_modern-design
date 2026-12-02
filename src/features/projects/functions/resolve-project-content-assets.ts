@@ -1,55 +1,25 @@
 import type { Project } from "../types/project";
 import type { ParsedProjectMarkdown } from "./parse-project-markdown";
 
-// 各 slug の `content/<Slug>/assets/` に置いた画像をビルド時に取り込み、`?url` でハッシュ付き URL に変換する。
-// YAML / frontmatter では `./assets/foo.avif` のようにプロジェクトルート（`content/<Slug>/`）からの相対パスで書く。
-const projectContentAssetGlob = import.meta.glob(
-  "../content/*/assets/*.{png,jpg,jpeg,gif,webp,avif,svg}",
-  {
-    eager: true,
-    query: "?url",
-    import: "default",
-  },
-) as Record<string, string>;
+const publicAssetPaths = new Set(
+  Object.keys(
+    import.meta.glob("/public/project-media/*/assets/*.{png,jpg,jpeg,gif,webp,avif,svg}"),
+  ),
+);
 
-/** glob のキーから `content/` 以降の posix 相対パス（例: `MineAuth/assets/community.avif`）を取り出す。 */
-function contentRelativePathFromGlobKey(globKey: string): string | null {
-  const posixPath = globKey.replace(/\\/g, "/");
-  const marker = "/content/";
-  const idx = posixPath.indexOf(marker);
-  if (idx === -1) {
-    return null;
-  }
-  return posixPath.slice(idx + marker.length);
-}
-
-const assetUrlByContentPath = new Map<string, string>();
-for (const [globKey, url] of Object.entries(projectContentAssetGlob)) {
-  const relativePath = contentRelativePathFromGlobKey(globKey);
-  if (relativePath !== null) {
-    assetUrlByContentPath.set(relativePath, url);
-  }
-}
-
-/** frontmatter / section YAML で書いたパスを解決する。`content/<Slug>/` 直下からの相対（例: `./assets/foo.avif`）を bundled URL に変換する。 */
+/** Resolve Markdown image paths against the static assets served by Cloudflare. */
 export function resolveProjectContentAsset(slug: string, src: string): string {
   const trimmed = src.trim();
-  if (trimmed.startsWith("/")) {
-    return trimmed;
-  }
-  if (/^[a-zA-Z][a-zA-Z\d+\-.]*:/u.test(trimmed)) {
+  if (trimmed.startsWith("/") || /^[a-zA-Z][a-zA-Z\d+\-.]*:/u.test(trimmed)) {
     return trimmed;
   }
 
   const relativeFile = trimmed.replace(/^\.\//u, "");
-  const lookupKey = `${slug}/${relativeFile}`;
-  const resolved = assetUrlByContentPath.get(lookupKey);
-  if (resolved === undefined) {
-    throw new Error(
-      `[resolve-project-content-assets] Missing bundled asset for slug="${slug}" src="${src}" (lookup "${lookupKey}").`,
-    );
+  const url = `/project-media/${slug}/${relativeFile}`;
+  if (!publicAssetPaths.has(`/public${url}`)) {
+    throw new Error(`[resolve-project-content-assets] Missing public asset "${url}".`);
   }
-  return resolved;
+  return url;
 }
 
 /** パース済み markdown の画像参照を一括で解決する。 */
