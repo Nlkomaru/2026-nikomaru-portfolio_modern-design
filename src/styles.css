@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/noto-sans-jp";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource-variable/noto-serif-jp";
+
+@theme {
+  --font-sans: "Bricolage Grotesque Variable", "Noto Sans JP Variable", sans-serif;
+  --font-display: "Instrument Serif", "Noto Serif JP Variable", serif;
+  --color-paper: #faf9f5;
+  --color-surface: #f1efe9;
+  --color-elevated: #ffffff;
+  --color-ink: #141413;
+  --color-muted: #5c5b57;
+  --color-rule: #e4e2dc;
+  --color-accent: #1d4e6e;
+  --color-night: #0f1419;
+  /* Temporary alias for unmigrated routes; prefer --color-surface */
+  --color-linen: #f1efe9;
+}
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-accent;
+  }
+
+  :target {
+    scroll-margin-top: 6rem;
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@utility site-width {
+  @apply mx-auto w-full max-w-[90rem] px-5.5 sm:px-9 lg:px-16;
+}
+
+@utility editorial-title {
+  @apply font-display text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.14] font-normal tracking-[-0.025em] text-balance;
+}
+
+@layer components {
+  .hero-shade {
+    background: linear-gradient(
+      180deg,
+      rgb(15 20 25 / 84%),
+      rgb(15 20 25 / 68%) 53%,
+      rgb(15 20 25 / 12%)
+    );
+
+    @media (width >= 64rem) {
+      background: linear-gradient(
+        90deg,
+        rgb(15 20 25 / 92%),
+        rgb(15 20 25 / 76%) 38%,
+        rgb(15 20 25 / 8%) 74%
+      );
+    }
+  }
+
+  .markdown {
+    @apply min-w-0 space-y-5 leading-[1.85] text-muted;
+  }
+
+  .markdown :where(h2, h3, h4) {
+    @apply mt-9 font-display font-normal leading-[1.2] tracking-[-0.02em] text-ink;
+  }
+
+  .markdown :where(h2) {
+    @apply text-3xl;
+  }
+
+  .markdown :where(h3, h4) {
+    @apply text-xl;
+  }
+
+  .markdown :where(a) {
+    @apply font-medium text-accent wrap-anywhere underline decoration-accent/35 underline-offset-4 hover:decoration-accent;
+  }
+
+  .markdown :where(ul, ol) {
+    @apply space-y-1 ps-6;
+  }
+
+  .markdown :where(ul) {
+    @apply list-disc;
+  }
+
+  .markdown :where(ol) {
+    @apply list-decimal;
+  }
+
+  .markdown :where(code) {
+    @apply rounded-md bg-surface px-1.5 py-0.5 font-mono text-sm wrap-anywhere;
+  }
+
+  .markdown :where(pre) {
+    @apply overflow-x-auto rounded-2xl bg-surface p-4;
+  }
+
+  .markdown :where(pre code) {
+    @apply bg-transparent p-0;
+  }
+
+  .markdown :where(blockquote) {
+    @apply border-s-2 border-rule ps-4;
+  }
+
+  .markdown :where(img) {
+    @apply h-auto max-w-full rounded-xl;
+  }
+}

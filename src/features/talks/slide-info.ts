@@ -2,9 +2,13 @@ import type { Slide, SlideInfoV2 } from "./types";
 
 export type { Slide, SlideInfoV2 } from "./types";
 
+export function getTalkDate(talk: Slide) {
+  return (talk.presentationDate ?? talk.lastUpdate)?.match(/^\d{4}-\d{2}-\d{2}/)?.[0];
+}
+
 export function toSlides(slideInfoList: SlideInfoV2[]): Slide[] {
   return slideInfoList
-    .filter((slideInfo) => slideInfo.type !== "private")
+    .filter((slideInfo) => slideInfo.type === "public")
     .sort((a, b) => new Date(b.lastUpdated).getTime() - new Date(a.lastUpdated).getTime())
     .sort(
       (a, b) =>

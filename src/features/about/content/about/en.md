@@ -16,7 +16,7 @@ stories:
   - id: photography
     title: Looking for structure in everyday scenes
     image:
-      src: /photos/2026-03-28_kanazawa/images/_DSC1198.avif
+      src: /photos/019d43b3-14d8-7fc3-8bac-d2f3e2056b6e.avif
       alt: A glass-and-steel architectural pattern photographed in Kanazawa
       caption: Kanazawa, 2026
 careerTitle: Career & learning
