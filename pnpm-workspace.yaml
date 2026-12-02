@@ -1,0 +1,9 @@
+minimumReleaseAgeExclude:
+  - flatted
+  - node-releases
+  - seroval
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true

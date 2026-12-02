@@ -4,7 +4,7 @@ import { photosRoutes } from "./routes";
 import type { PhotoEntry } from "./types";
 
 describe("photosRoutes", () => {
-  it("returns photo entries from bundled public/photos JSON metadata", async () => {
+  it("returns photo entries from bundled photos.json manifest", async () => {
     const entries = getPhotoEntries();
     expect(entries.length).toBeGreaterThan(0);
 
@@ -14,9 +14,9 @@ describe("photosRoutes", () => {
     const body = (await res.json()) as PhotoEntry[];
     expect(body).toEqual(entries);
     expect(body[0]).toMatchObject({
-      id: expect.stringMatching(/^2026-04-09_night-cherry-blossoms-0$/),
-      album: "2026-04-09 night cherry blossoms",
-      src: expect.stringMatching(/^\/photos\//),
+      id: expect.any(String),
+      album: expect.any(String),
+      src: expect.stringMatching(/^\/photos\/.*\.avif$/),
       width: expect.any(Number),
       height: expect.any(Number),
       blurhash: expect.any(String),
