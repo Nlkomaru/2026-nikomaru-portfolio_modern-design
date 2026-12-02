@@ -30,15 +30,15 @@ function PhotosPage() {
   const strings = copy[locale];
 
   return (
-    <div className="site-width pb-12 sm:pb-20">
+    <div className="site-width pb-15 sm:pb-22">
       <PageHeading title={strings.photos}>
         <p>{strings.photosIntro}</p>
-        <a href="#baking" className={`mt-1 ${textLinkClass}`}>
+        <a href="#baking" className={`mt-3 ${textLinkClass}`}>
           {strings.sweets}
         </a>
       </PageHeading>
 
-      <section className="py-8 sm:py-11" aria-labelledby="photo-archive">
+      <section className="pt-2 sm:pt-4" aria-labelledby="photo-archive">
         <h2 id="photo-archive" className="sr-only">
           {strings.photoArchive}
         </h2>
@@ -54,15 +54,11 @@ function PhotosPage() {
         />
       </section>
 
-      <section
-        id="baking"
-        className="border-t border-rule pt-9 sm:pt-13"
-        aria-labelledby="baking-title"
-      >
+      <section id="baking" className="mt-16 pt-4 sm:mt-24" aria-labelledby="baking-title">
         <h2 id="baking-title" className="editorial-title text-[clamp(1.9rem,4.2vw,3.9rem)]">
           {strings.sweets}
         </h2>
-        <p className="mt-4 mb-7 text-muted">{strings.sweetsIntro}</p>
+        <p className="mt-3 mb-8 max-w-xl text-muted sm:mb-10">{strings.sweetsIntro}</p>
         <ImageGallery
           images={sweets.map(({ src, alt, title }) => ({ id: src, src, alt, caption: title }))}
           label={strings.sweets}

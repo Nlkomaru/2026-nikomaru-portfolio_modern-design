@@ -47,9 +47,9 @@ function RootComponent() {
 function SiteNotFound() {
   const strings = copy[useLocale()];
   return (
-    <div className="site-width pb-14">
+    <div className="site-width pb-16">
       <PageHeading title={strings.notFound} />
-      <Link to="/" className={`mt-6 ${buttonLinkClass}`}>
+      <Link to="/" className={buttonLinkClass}>
         {strings.home}
       </Link>
     </div>

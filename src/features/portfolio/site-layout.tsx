@@ -24,42 +24,49 @@ export function SiteHeader() {
   const nextLocale = locale === "ja" ? "en" : "ja";
 
   return (
-    <header className="border-b border-rule">
+    <header className="sticky top-3 z-30 sm:top-4">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:z-20 focus:rounded-lg focus:bg-paper focus:p-3"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-elevated focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-ink focus:shadow-md"
       >
         {strings.skip}
       </a>
-      <div className="site-width grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0 sm:grid-cols-[1fr_auto_1fr]">
-        <Link
-          to="/"
-          className="inline-flex min-h-14 w-fit items-center font-display text-[2.5rem] leading-none tracking-[-0.045em] sm:min-h-[4.625rem] sm:text-[3rem]"
-        >
-          nikomaru
-        </Link>
-        <nav className="col-span-2 row-start-2 grid grid-cols-4 border-t border-rule sm:col-span-1 sm:row-auto sm:flex sm:gap-1 sm:border-0 lg:gap-3">
-          {navigation.map(({ to, key }) => (
-            <Link
-              key={to}
-              to={to}
-              activeProps={{ className: "text-accent after:bg-accent" }}
-              className="relative inline-flex min-h-11 items-center justify-center px-1 text-center text-xs font-semibold whitespace-nowrap text-muted after:absolute after:inset-x-1/4 after:bottom-0 after:h-px hover:text-accent sm:min-h-[4.625rem] sm:px-3 sm:text-sm"
-            >
-              {strings[key]}
-            </Link>
-          ))}
-        </nav>
-        <div className="col-start-2 row-start-1 flex items-center justify-self-end gap-3 sm:col-start-3">
+      <div className="site-width">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 rounded-2xl border border-ink/8 bg-elevated/85 px-4 py-2.5 shadow-[0_2px_16px_rgba(20,20,19,0.04)] backdrop-blur-md sm:grid-cols-[1fr_auto_1fr] sm:gap-y-0 sm:px-5 sm:py-2">
           <Link
-            to="."
-            search={(previous) => ({ ...previous, lang: nextLocale })}
-            className="inline-flex min-h-11 items-center border-s border-rule ps-3 text-xs font-semibold hover:text-accent sm:ps-5 sm:text-sm"
-            lang={nextLocale}
-            hrefLang={nextLocale}
+            to="/"
+            className="inline-flex min-h-10 w-fit items-center font-sans text-lg font-bold tracking-[-0.03em] text-ink sm:text-xl"
           >
-            {nextLocale === "en" ? "English" : "日本語"}
+            nikomaru
           </Link>
+          <nav
+            aria-label="Primary"
+            className="col-span-2 row-start-2 grid grid-cols-4 gap-1 border-t border-rule/70 pt-2 sm:col-span-1 sm:row-auto sm:flex sm:items-center sm:gap-1 sm:border-0 sm:pt-0"
+          >
+            {navigation.map(({ to, key }) => (
+              <Link
+                key={to}
+                to={to}
+                activeProps={{
+                  className: "bg-surface font-semibold text-ink",
+                }}
+                className="inline-flex min-h-9 items-center justify-center rounded-full px-2.5 py-1.5 text-center text-xs font-medium whitespace-nowrap text-muted hover:bg-surface/70 hover:text-ink motion-safe:transition-colors sm:px-3.5 sm:text-sm"
+              >
+                {strings[key]}
+              </Link>
+            ))}
+          </nav>
+          <div className="col-start-2 row-start-1 flex items-center justify-self-end sm:col-start-3">
+            <Link
+              to="."
+              search={(previous) => ({ ...previous, lang: nextLocale })}
+              className="inline-flex min-h-9 items-center rounded-full border border-ink/12 bg-paper/75 px-3.5 py-1.5 text-xs font-medium text-ink hover:bg-surface motion-safe:transition-colors sm:text-sm"
+              lang={nextLocale}
+              hrefLang={nextLocale}
+            >
+              {nextLocale === "en" ? "English" : "日本語"}
+            </Link>
+          </div>
         </div>
       </div>
     </header>
@@ -70,36 +77,38 @@ export function SiteFooter() {
   const strings = copy[useLocale()];
 
   return (
-    <footer className="bg-ink text-paper [&_:focus-visible]:outline-paper">
-      <div className="site-width flex flex-wrap items-start justify-between gap-7 py-10 sm:py-13">
-        <div>
+    <footer className="mt-16 rounded-t-3xl bg-night text-paper [&_:focus-visible]:outline-paper">
+      <div className="site-width py-12 sm:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-6">
           <Link
             to="/"
-            className="font-display text-[3.65rem] leading-none tracking-[-0.045em] sm:text-[4.75rem]"
+            className="font-display text-[2.75rem] leading-[1.1] tracking-[-0.025em] sm:text-[3.75rem]"
           >
             nikomaru
           </Link>
-          <p className="mt-3 text-sm text-paper/85">© Nikomaru</p>
+          <ul className="flex flex-wrap gap-2.5">
+            {socialLinks.map(({ href, name }) => (
+              <li key={href}>
+                <a
+                  href={href}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-paper/15 bg-paper/6 px-4 py-2 text-sm font-medium text-paper hover:bg-paper/14 motion-safe:transition-colors"
+                >
+                  {name}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="mt-10 flex flex-wrap items-baseline justify-between gap-4 border-t border-paper/10 pt-6 text-xs text-paper/70 sm:text-sm">
+          <p className="text-paper/85">© Nikomaru</p>
           <a
             href="https://creativecommons.org/licenses/by/4.0/"
-            className="mt-1 inline-block max-w-md text-xs leading-relaxed text-paper/75 underline decoration-paper/35 underline-offset-4 hover:decoration-paper"
+            className="max-w-md leading-relaxed underline decoration-paper/30 underline-offset-4 hover:text-paper hover:decoration-paper"
           >
             {strings.license}
           </a>
         </div>
-        <ul className="flex flex-wrap gap-x-5 gap-y-2 sm:pt-2">
-          {socialLinks.map(({ href, name }) => (
-            <li key={href}>
-              <a
-                href={href}
-                className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold hover:underline"
-              >
-                {name}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </footer>
   );

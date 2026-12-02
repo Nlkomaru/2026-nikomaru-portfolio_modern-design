@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { copy } from "@/features/portfolio/copy";
+import { secondaryButtonLinkClass } from "@/features/portfolio/page-elements";
 import { PortfolioMarkdown } from "@/features/portfolio/portfolio-markdown";
 import { getProject } from "@/features/projects/server-fns";
 
@@ -30,18 +31,19 @@ function ProjectPage() {
   const { title, category, coverImage, abstract, metaItems } = frontmatter;
 
   return (
-    <article className="site-width py-7 sm:py-12">
-      <Link
-        to="/projects"
-        className="inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-accent hover:underline"
-      >
+    <article className="site-width py-8 sm:py-14 lg:py-16">
+      <Link to="/projects" className={secondaryButtonLinkClass}>
         <ArrowLeft size={16} aria-hidden="true" />
         {copy[locale].backToWork}
       </Link>
-      <header className="mt-6 grid gap-5 border-b border-rule pb-7 sm:mt-9 sm:pb-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-15">
+      <header className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end lg:gap-14">
         <div>
-          {category && <p className="mb-3 text-sm font-medium text-accent">{category}</p>}
-          <h1 className="editorial-title text-[clamp(3.1rem,8vw,8.5rem)] wrap-anywhere">{title}</h1>
+          {category && (
+            <p className="mb-4 inline-flex items-center rounded-full bg-surface px-3.5 py-1 text-xs font-medium text-accent">
+              {category}
+            </p>
+          )}
+          <h1 className="editorial-title text-[clamp(2.5rem,6vw,5.5rem)] wrap-anywhere">{title}</h1>
         </div>
         <PortfolioMarkdown>{abstract}</PortfolioMarkdown>
       </header>
@@ -50,19 +52,22 @@ function ProjectPage() {
         src={coverImage.src}
         alt={coverImage.alt}
         fetchPriority="high"
-        className="my-5 h-auto w-full bg-linen sm:my-8"
+        className="my-8 h-auto w-full rounded-3xl bg-surface object-cover sm:my-10"
       />
 
       {metaItems.length > 0 && (
-        <dl className="grid gap-x-6 gap-y-4 border-y border-rule py-5 text-sm sm:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {metaItems.map(({ term, description, href }) => (
-            <div key={term} className="min-w-0">
-              <dt className="font-semibold">{term}</dt>
-              <dd className="mt-1.5 leading-relaxed wrap-anywhere text-muted">
+            <div
+              key={term}
+              className="min-w-0 rounded-2xl border border-ink/5 bg-surface px-5 py-4"
+            >
+              <dt className="text-xs font-semibold tracking-wide text-muted">{term}</dt>
+              <dd className="mt-1.5 text-sm leading-relaxed wrap-anywhere text-ink">
                 {href ? (
                   <a
                     href={href}
-                    className="inline-flex items-start gap-1 underline underline-offset-3"
+                    className="inline-flex items-start gap-1 font-medium text-accent underline decoration-accent/35 underline-offset-4 hover:decoration-accent"
                   >
                     {description}
                     <ArrowUpRight size={14} className="mt-0.5 shrink-0" aria-hidden="true" />
@@ -75,14 +80,11 @@ function ProjectPage() {
           ))}
         </dl>
       )}
-      <div className="border-b border-rule">
+      <div className="mt-12 space-y-12 sm:mt-16 sm:space-y-16">
         {sections.map(({ text, image, layout }, index) => {
           const figure = image && image.src !== coverImage.src ? image : undefined;
           return (
-            <section
-              key={index}
-              className="grid items-start gap-8 border-rule py-9 not-first:border-t sm:py-13 lg:grid-cols-2 lg:gap-15"
-            >
+            <section key={index} className="grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
               <div className={figure ? "" : "max-w-3xl lg:col-span-2"}>
                 <PortfolioMarkdown>{text}</PortfolioMarkdown>
               </div>
@@ -92,10 +94,12 @@ function ProjectPage() {
                     src={figure.src}
                     alt={figure.alt}
                     loading="lazy"
-                    className="w-full bg-linen"
+                    className="w-full rounded-2xl bg-surface object-cover"
                   />
                   {figure.caption && (
-                    <figcaption className="mt-2 text-sm text-muted">{figure.caption}</figcaption>
+                    <figcaption className="mt-2.5 px-1 text-sm text-muted">
+                      {figure.caption}
+                    </figcaption>
                   )}
                 </figure>
               )}

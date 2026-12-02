@@ -4,7 +4,12 @@ import { formatAboutDate } from "@/features/about/functions/format-about-date";
 import { getPhotos } from "@/features/photos/server-fns";
 import type { PhotoEntry } from "@/features/photos/types";
 import { copy } from "@/features/portfolio/copy";
-import { upRightArrow, ProjectCard, textLinkClass } from "@/features/portfolio/page-elements";
+import {
+  buttonLinkClass,
+  ProjectCard,
+  secondaryButtonLinkClass,
+  upRightArrow,
+} from "@/features/portfolio/page-elements";
 import { githubUrl } from "@/features/portfolio/site-layout";
 import { getProjects } from "@/features/projects/server-fns";
 import { getSweets } from "@/features/sweets/server-fns";
@@ -44,65 +49,61 @@ export const Route = createFileRoute("/")({
 function HomeHero({ photo, locale }: { photo: PhotoEntry | undefined; locale: keyof typeof copy }) {
   const strings = copy[locale];
   return (
-    <section className="relative isolate overflow-hidden bg-night text-paper [&_:focus-visible]:outline-paper">
-      {photo && (
-        <figure className="absolute inset-0">
-          <img
-            src={photo.src}
-            width={photo.width}
-            height={photo.height}
-            alt={strings.heroAlt}
-            fetchPriority="high"
-            className="size-full object-cover object-[62%_51%] md:object-[50%_49%]"
-          />
-          <div className="hero-shade absolute inset-0" />
-          <figcaption className="absolute inset-x-0 bottom-4 z-10 text-right sm:bottom-6">
-            <div className="site-width">
+    <div className="site-width pt-2 sm:pt-3">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-night text-paper [&_:focus-visible]:outline-paper">
+        {photo && (
+          <figure className="absolute inset-0">
+            <img
+              src={photo.src}
+              width={photo.width}
+              height={photo.height}
+              alt={strings.heroAlt}
+              fetchPriority="high"
+              className="size-full object-cover object-[62%_51%] md:object-[50%_49%]"
+            />
+            <div className="hero-shade absolute inset-0" />
+            <figcaption className="absolute right-4 bottom-4 z-10 sm:right-6 sm:bottom-6">
               <Link
                 to="/photos"
-                className="inline-flex min-h-8 items-center gap-2 bg-night/85 px-2.5 py-1 text-xs font-medium text-paper underline decoration-paper/45 underline-offset-4 hover:decoration-paper"
+                className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-paper/15 bg-night/70 px-3 py-1 text-xs font-medium text-paper/90 backdrop-blur-sm hover:bg-night/85 hover:text-paper motion-safe:transition-colors"
               >
                 {strings.heroCaption}
                 <ArrowUpRight size={13} aria-hidden="true" />
               </Link>
-            </div>
-          </figcaption>
-        </figure>
-      )}
-      <div className="site-width pointer-events-none relative flex min-h-[34.875rem] flex-col items-start justify-start pt-15 pb-22 sm:min-h-[37rem] sm:justify-center sm:pt-15 sm:pb-15 lg:min-h-[40.625rem]">
-        <p className="mb-5 text-sm font-semibold text-paper/90 sm:mb-7">{strings.role}</p>
-        <h1
-          className={
-            locale === "ja"
-              ? "font-display text-[clamp(2.14rem,10.6vw,5.45rem)] leading-[1.18] font-medium tracking-[-0.072em]"
-              : "font-display text-[clamp(2.92rem,10.8vw,7.9rem)] leading-[0.91] tracking-[-0.055em]"
-          }
-        >
-          <span className="block">{strings.heroFirst}</span>
-          {locale === "en" ? " " : null}
-          <span className="block">{strings.heroSecond}</span>
-        </h1>
-        <p className="mt-6 max-w-[39ch] text-sm leading-[1.84] text-paper/90 sm:mt-8 sm:text-base">
-          {strings.intro}
-        </p>
-        <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-9">
-          <Link
-            to="/projects"
-            className="inline-flex min-h-11 items-center gap-3 bg-paper px-4 py-2 text-sm font-semibold text-ink hover:bg-linen motion-safe:transition-colors sm:px-5"
-          >
-            {strings.viewWork}
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <a
-            href={githubUrl}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-paper/45 underline-offset-5 hover:decoration-paper"
-          >
-            GitHub
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
+            </figcaption>
+          </figure>
+        )}
+        <div className="pointer-events-none relative flex min-h-[31rem] flex-col items-start justify-center px-6 pt-14 pb-20 sm:min-h-[35rem] sm:px-10 sm:pt-18 sm:pb-24 lg:min-h-[39rem] lg:px-14">
+          <p className="mb-5 inline-flex items-center rounded-full border border-paper/15 bg-paper/10 px-3.5 py-1 text-xs font-medium text-paper/90 backdrop-blur-sm sm:mb-6 sm:text-sm">
+            {strings.role}
+          </p>
+          <h1 className="font-sans text-[clamp(2.25rem,6.5vw,4.75rem)] leading-[1.12] font-bold tracking-[-0.03em] text-balance">
+            <span className="block">{strings.heroFirst}</span>
+            {locale === "en" ? " " : null}
+            <span className="block">{strings.heroSecond}</span>
+          </h1>
+          <p className="mt-5 max-w-[42ch] text-sm leading-[1.8] text-paper/88 sm:mt-6 sm:text-base">
+            {strings.intro}
+          </p>
+          <div className="pointer-events-auto mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
+            <Link
+              to="/projects"
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-paper px-5 py-2.5 text-sm font-semibold text-ink hover:bg-surface motion-safe:transition-colors sm:px-6"
+            >
+              {strings.viewWork}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <a
+              href={githubUrl}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-paper/20 bg-paper/10 px-5 py-2.5 text-sm font-medium text-paper backdrop-blur-sm hover:bg-paper/18 motion-safe:transition-colors"
+            >
+              GitHub
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -115,20 +116,17 @@ function IndexPage() {
     <>
       <HomeHero photo={coverPhoto} locale={locale} />
       <div className="site-width">
-        <section aria-labelledby="selected-projects" className="py-13 sm:py-18 lg:py-20">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-1 border-b border-rule pb-4 sm:mb-8 sm:pb-6">
-            <h2
-              id="selected-projects"
-              className="editorial-title text-[clamp(2.1rem,4.4vw,3.7rem)]"
-            >
+        <section aria-labelledby="selected-projects" className="py-14 sm:py-20 lg:py-24">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
+            <h2 id="selected-projects" className="editorial-title text-[clamp(2rem,4.2vw,3.5rem)]">
               {strings.selectedWork}
             </h2>
-            <Link to="/projects" className={textLinkClass}>
+            <Link to="/projects" className={secondaryButtonLinkClass}>
               {strings.allProjects}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
-          <div className="grid items-start gap-7 lg:grid-cols-[1.4fr_1fr] lg:gap-8">
+          <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-8">
             {featured && <ProjectCard project={featured} heading="h3" />}
             <div className="grid gap-5">
               {otherProjects.map((project) => (
@@ -140,29 +138,31 @@ function IndexPage() {
 
         <section
           aria-labelledby="talks"
-          className="grid gap-6 border-y border-rule py-8 sm:gap-10 sm:py-10 lg:grid-cols-[0.75fr_1.25fr]"
+          className="grid gap-8 rounded-3xl bg-surface p-6 sm:gap-10 sm:p-10 lg:grid-cols-[0.8fr_1.2fr] lg:p-12"
         >
-          <div>
-            <h2 id="talks" className="editorial-title text-[clamp(2.1rem,4.4vw,3.7rem)]">
-              {strings.talks}
-            </h2>
-            <p className="mt-3 max-w-[33ch] text-sm leading-relaxed text-muted sm:mt-4 sm:text-base">
-              {strings.talksIntro}
-            </p>
-            <Link to="/talks" className={`mt-3 ${textLinkClass}`}>
+          <div className="flex flex-col justify-between gap-6">
+            <div>
+              <h2 id="talks" className="editorial-title text-[clamp(2rem,4.2vw,3.5rem)]">
+                {strings.talks}
+              </h2>
+              <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-muted sm:mt-4 sm:text-base">
+                {strings.talksIntro}
+              </p>
+            </div>
+            <Link to="/talks" className={secondaryButtonLinkClass}>
               {strings.viewTalks}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
           {talks.length > 0 && (
-            <ul className="divide-y divide-rule border-t border-rule lg:border-0">
+            <ul className="grid gap-3">
               {talks.map((talk) => {
                 const date = getTalkDate(talk);
                 return (
                   <li key={talk.id}>
                     <a
                       href={talk.slideUrl}
-                      className="group grid grid-cols-[1fr_auto] items-center gap-3 py-3.5 text-ink hover:text-accent sm:grid-cols-[7.5rem_1fr_auto]"
+                      className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 rounded-2xl border border-ink/5 bg-elevated px-5 py-4 text-ink hover:shadow-sm motion-safe:transition-shadow sm:grid-cols-[7.5rem_1fr_auto]"
                     >
                       {date && (
                         <time
@@ -172,7 +172,13 @@ function IndexPage() {
                           {formatAboutDate(date, locale)}
                         </time>
                       )}
-                      <span className={date ? "font-medium" : "font-medium sm:col-start-2"}>
+                      <span
+                        className={
+                          date
+                            ? "font-medium group-hover:text-accent motion-safe:transition-colors"
+                            : "font-medium group-hover:text-accent motion-safe:transition-colors sm:col-start-2"
+                        }
+                      >
                         {talk.title}
                       </span>
                       {upRightArrow}
@@ -184,31 +190,36 @@ function IndexPage() {
           )}
         </section>
 
-        <section aria-labelledby="outside-code" className="py-13 sm:py-18 lg:py-20">
+        <section aria-labelledby="outside-code" className="py-14 sm:py-20 lg:py-24">
           <h2
             id="outside-code"
-            className="editorial-title mb-6 text-[clamp(2.1rem,4.4vw,3.7rem)] sm:mb-9"
+            className="editorial-title mb-8 text-[clamp(2rem,4.2vw,3.5rem)] sm:mb-10"
           >
             {strings.outsideCode}
           </h2>
-          <div className="grid items-start gap-7 sm:grid-cols-[1.25fr_1fr] lg:gap-8">
-            <Link to="/photos" className="group block border-b border-rule pb-5">
+          <div className="grid gap-6 sm:grid-cols-2">
+            <Link
+              to="/photos"
+              className="group block rounded-3xl border border-ink/5 bg-surface p-4 hover:bg-surface/80 motion-safe:transition-colors sm:p-5"
+            >
               {galleryPhoto && (
-                <img
-                  src={galleryPhoto.src}
-                  alt={galleryPhoto.alt}
-                  width={galleryPhoto.width}
-                  height={galleryPhoto.height}
-                  loading="lazy"
-                  className="aspect-[8/5] w-full bg-linen object-cover sm:aspect-[8/4]"
-                />
+                <div className="overflow-hidden rounded-2xl bg-elevated">
+                  <img
+                    src={galleryPhoto.src}
+                    alt={galleryPhoto.alt}
+                    width={galleryPhoto.width}
+                    height={galleryPhoto.height}
+                    loading="lazy"
+                    className="aspect-[8/5] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+                  />
+                </div>
               )}
-              <div className="mt-4 flex items-start justify-between gap-4">
+              <div className="mt-4 flex items-start justify-between gap-4 px-1 pb-1">
                 <div>
-                  <h3 className="font-display text-3xl tracking-tight sm:text-4xl">
+                  <h3 className="font-sans text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
                     {strings.photos}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{strings.photosIntro}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{strings.photosIntro}</p>
                 </div>
                 {upRightArrow}
               </div>
@@ -216,22 +227,24 @@ function IndexPage() {
             <Link
               to="/photos"
               hash="baking"
-              className="group block border-b border-rule pb-5 sm:mt-12"
+              className="group block rounded-3xl border border-ink/5 bg-surface p-4 hover:bg-surface/80 motion-safe:transition-colors sm:p-5"
             >
               {sweet && (
-                <img
-                  src={sweet.src}
-                  alt={sweet.alt}
-                  loading="lazy"
-                  className="aspect-[8/5] w-full bg-linen object-cover sm:aspect-[8/4]"
-                />
+                <div className="overflow-hidden rounded-2xl bg-elevated">
+                  <img
+                    src={sweet.src}
+                    alt={sweet.alt}
+                    loading="lazy"
+                    className="aspect-[8/5] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+                  />
+                </div>
               )}
-              <div className="mt-4 flex items-start justify-between gap-4">
+              <div className="mt-4 flex items-start justify-between gap-4 px-1 pb-1">
                 <div>
-                  <h3 className="font-display text-3xl tracking-tight sm:text-4xl">
+                  <h3 className="font-sans text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
                     {strings.sweets}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{strings.sweetsIntro}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{strings.sweetsIntro}</p>
                 </div>
                 {upRightArrow}
               </div>
@@ -239,22 +252,24 @@ function IndexPage() {
           </div>
         </section>
 
-        <section className="mb-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6 sm:mb-16 sm:pt-8">
-          <div className="flex items-center gap-4">
+        <section className="mb-8 flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-ink/8 bg-elevated p-6 sm:mb-12 sm:p-8">
+          <div className="flex items-center gap-4 sm:gap-5">
             <img
               src="/profile.avif"
               width="64"
               height="64"
               alt=""
               loading="lazy"
-              className="size-14 bg-linen object-cover"
+              className="size-16 rounded-2xl bg-surface object-cover"
             />
             <div>
-              <h2 className="font-display text-4xl leading-none tracking-tight">Nikomaru</h2>
-              <p className="mt-1 text-sm text-muted">{strings.role}</p>
+              <h2 className="font-display text-3xl leading-none tracking-tight sm:text-4xl">
+                Nikomaru
+              </h2>
+              <p className="mt-1.5 text-sm text-muted">{strings.role}</p>
             </div>
           </div>
-          <Link to="/about" className={textLinkClass}>
+          <Link to="/about" className={buttonLinkClass}>
             {strings.viewAbout}
             <ArrowRight size={16} aria-hidden="true" />
           </Link>

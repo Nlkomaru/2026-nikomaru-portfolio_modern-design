@@ -12,7 +12,7 @@ export type GalleryImage = {
 };
 
 const iconButtonClass =
-  "inline-grid size-11 shrink-0 place-items-center rounded-full border border-rule bg-paper text-ink hover:bg-linen disabled:opacity-35";
+  "inline-grid size-10 shrink-0 place-items-center rounded-full border border-ink/10 bg-elevated text-ink hover:bg-surface disabled:opacity-35 motion-safe:transition-colors";
 
 export function ImageGallery({
   images,
@@ -59,8 +59,8 @@ export function ImageGallery({
                 <span
                   className={
                     featured
-                      ? "block aspect-[8/5] overflow-hidden bg-linen sm:aspect-[2/1]"
-                      : "block aspect-[5/4] overflow-hidden bg-linen sm:aspect-square"
+                      ? "block aspect-[8/5] overflow-hidden rounded-2xl bg-surface sm:aspect-[2/1]"
+                      : "block aspect-[5/4] overflow-hidden rounded-2xl bg-surface sm:aspect-square"
                   }
                 >
                   <img
@@ -71,7 +71,7 @@ export function ImageGallery({
                     className="size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.04]"
                   />
                 </span>
-                <span className="mt-2 block border-b border-rule pb-2 text-xs leading-relaxed text-muted sm:text-sm">
+                <span className="mt-2.5 block px-0.5 text-xs leading-relaxed text-muted sm:text-sm">
                   {image.caption}
                 </span>
               </button>
@@ -83,7 +83,7 @@ export function ImageGallery({
       {limit < images.length && (
         <button
           type="button"
-          className={`mt-7 cursor-pointer ${buttonLinkClass}`}
+          className={`mt-8 cursor-pointer ${buttonLinkClass}`}
           onClick={() => setLimit(limit + 18)}
         >
           {strings.showMore}
@@ -93,7 +93,7 @@ export function ImageGallery({
       <dialog
         ref={dialog}
         aria-label={label}
-        className="fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[min(68rem,calc(100vw-1.5rem))] max-w-none overflow-auto bg-paper text-ink backdrop:bg-black/80"
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-1.5rem)] w-[min(68rem,calc(100vw-1.5rem))] max-w-none overflow-auto rounded-3xl border border-ink/10 bg-elevated text-ink shadow-2xl backdrop:bg-night/80 backdrop:backdrop-blur-xs"
         onClose={() => setIndex(null)}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -102,7 +102,7 @@ export function ImageGallery({
           }
         }}
       >
-        <div className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
+        <div className="flex items-center justify-between gap-3 px-5 py-3.5 sm:px-6">
           <p className="truncate text-sm font-semibold">{label}</p>
           <button
             type="button"
@@ -110,7 +110,7 @@ export function ImageGallery({
             aria-label={strings.close}
             onClick={() => dialog.current?.close()}
           >
-            <X size={19} aria-hidden="true" />
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
         {current && (
@@ -118,9 +118,9 @@ export function ImageGallery({
             <img
               src={current.src}
               alt={current.alt}
-              className="h-auto max-h-[min(69dvh,44rem)] w-full bg-ink object-contain"
+              className="h-auto max-h-[min(69dvh,44rem)] w-full bg-night object-contain"
             />
-            <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-5">
+            <div className="flex items-center justify-between gap-4 px-5 py-3.5 sm:px-6">
               <p className="min-w-0 text-sm leading-relaxed text-muted" aria-live="polite">
                 {current.caption}
               </p>

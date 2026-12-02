@@ -26,9 +26,9 @@ function ProjectsPage() {
   const strings = copy[locale];
 
   return (
-    <div className="site-width pb-15 sm:pb-22">
+    <div className="site-width pb-16 sm:pb-24">
       <PageHeading title={strings.work}>{strings.workIntro}</PageHeading>
-      <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 sm:gap-y-13 lg:mt-10 lg:gap-y-15">
+      <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard project={project} key={project.slug} />
         ))}

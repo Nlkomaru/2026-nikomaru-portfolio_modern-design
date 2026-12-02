@@ -7,13 +7,16 @@
 @theme {
   --font-sans: "Bricolage Grotesque Variable", "Noto Sans JP Variable", sans-serif;
   --font-display: "Instrument Serif", "Noto Serif JP Variable", serif;
-  --color-paper: #f4f1eb;
-  --color-ink: #201d1a;
-  --color-muted: #5c534a;
-  --color-rule: #c8c0b4;
-  --color-linen: #eae3d8;
-  --color-accent: #8d3429;
-  --color-night: #10161d;
+  --color-paper: #faf9f5;
+  --color-surface: #f1efe9;
+  --color-elevated: #ffffff;
+  --color-ink: #141413;
+  --color-muted: #5c5b57;
+  --color-rule: #e4e2dc;
+  --color-accent: #1d4e6e;
+  --color-night: #0f1419;
+  /* Temporary alias for unmigrated routes; prefer --color-surface */
+  --color-linen: #f1efe9;
 }
 
 @layer base {
@@ -26,7 +29,7 @@
   }
 
   :target {
-    scroll-margin-top: 1.5rem;
+    scroll-margin-top: 6rem;
   }
 
   body:has(dialog[open]) {
@@ -39,24 +42,24 @@
 }
 
 @utility editorial-title {
-  @apply font-display text-[clamp(2.2rem,5.2vw,5.2rem)] leading-[1.08] font-medium tracking-[-0.055em] text-balance;
+  @apply font-display text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.14] font-normal tracking-[-0.025em] text-balance;
 }
 
 @layer components {
   .hero-shade {
     background: linear-gradient(
       180deg,
-      rgb(10 15 20 / 85%),
-      rgb(10 15 20 / 72%) 53%,
-      rgb(10 15 20 / 8%)
+      rgb(15 20 25 / 84%),
+      rgb(15 20 25 / 68%) 53%,
+      rgb(15 20 25 / 12%)
     );
 
     @media (width >= 64rem) {
       background: linear-gradient(
         90deg,
-        rgb(10 15 20 / 93%),
-        rgb(10 15 20 / 78%) 37%,
-        rgb(10 15 20 / 7%) 72%
+        rgb(15 20 25 / 92%),
+        rgb(15 20 25 / 76%) 38%,
+        rgb(15 20 25 / 8%) 74%
       );
     }
   }
@@ -66,7 +69,7 @@
   }
 
   .markdown :where(h2, h3, h4) {
-    @apply mt-9 font-display font-medium leading-snug text-ink;
+    @apply mt-9 font-display font-normal leading-[1.2] tracking-[-0.02em] text-ink;
   }
 
   .markdown :where(h2) {
@@ -78,7 +81,7 @@
   }
 
   .markdown :where(a) {
-    @apply font-medium text-accent wrap-anywhere underline underline-offset-4;
+    @apply font-medium text-accent wrap-anywhere underline decoration-accent/35 underline-offset-4 hover:decoration-accent;
   }
 
   .markdown :where(ul, ol) {
@@ -94,11 +97,11 @@
   }
 
   .markdown :where(code) {
-    @apply rounded bg-linen px-1.5 py-0.5 font-mono text-sm wrap-anywhere;
+    @apply rounded-md bg-surface px-1.5 py-0.5 font-mono text-sm wrap-anywhere;
   }
 
   .markdown :where(pre) {
-    @apply overflow-x-auto rounded-lg bg-linen p-4;
+    @apply overflow-x-auto rounded-2xl bg-surface p-4;
   }
 
   .markdown :where(pre code) {
@@ -110,6 +113,6 @@
   }
 
   .markdown :where(img) {
-    @apply h-auto max-w-full;
+    @apply h-auto max-w-full rounded-xl;
   }
 }
